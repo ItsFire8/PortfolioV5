@@ -9,6 +9,7 @@ import { Section } from "@/components/ui/misc";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/toast";
 import { DataPanel } from "@/components/settings/panels-data";
+import { MailSettingsCard } from "./mail-settings";
 
 interface Sys {
   maintenance: boolean;
@@ -56,6 +57,7 @@ export function SystemAdmin({ initial, info }: { initial: Sys; info: { storage: 
             <Switch checked={s.allowSearchIndexing} onChange={(v) => save({ allowSearchIndexing: v })} />
           </Field>
         </Section>
+        <MailSettingsCard />
         <Section title={L("Installation", "Installation")}>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
             <dt className="text-muted">Version</dt>

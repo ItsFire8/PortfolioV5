@@ -17,6 +17,7 @@ interface Msg {
   subject: string;
   body: string;
   is_read: boolean;
+  delivery: string;
   created_at: number;
 }
 
@@ -57,6 +58,12 @@ export function MessagesAdmin() {
               <span className="block truncate text-xs text-muted">{m.subject || m.body.slice(0, 90)}</span>
             </span>
             {!m.is_read && <Badge tone="primary">{L("Neu", "New")}</Badge>}
+            {m.delivery === "sent" && <Badge tone="success">{L("Zugestellt", "Delivered")}</Badge>}
+            {m.delivery.startsWith("failed") && (
+              <span title={m.delivery}>
+                <Badge tone="warning">{L("Zustellung fehlgeschlagen", "Delivery failed")}</Badge>
+              </span>
+            )}
             <span className="shrink-0 text-xs text-muted">{new Date(m.created_at).toLocaleString(locale === "de" ? "de-DE" : "en-US", { dateStyle: "short", timeStyle: "short" })}</span>
           </button>
           {open === m.id && (

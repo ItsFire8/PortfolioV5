@@ -224,6 +224,20 @@ Verfügbare Feldtypen: `text`, `textarea`, `markdown`, `url`, `image`, `video`, 
 - **Statistik** (standardmäßig aus): keine Cookies, keine IP-Speicherung, Besucher-Hash rotiert täglich, Do-Not-Track/GPC werden respektiert, eigene Besuche zählen nicht
 - **Externe Dienste** nur, wenn du sie aktivierst: Wetter (Open-Meteo, ohne Schlüssel, serverseitig abgerufen), RSS, optionale Favicons von verlinkten Seiten, Einbettungen
 
+## Benachrichtigungen für das Kontaktformular
+
+Unter **Admin → System → Benachrichtigung bei Kontaktanfragen** kannst du neue Nachrichten zusätzlich zustellen lassen. Gespeichert werden sie immer im Admin-Posteingang; schlägt der Versand fehl, geht nichts verloren, und der Posteingang zeigt „Zustellung fehlgeschlagen“ mit dem Grund. Antworten gehen per Reply-To direkt an den Absender.
+
+| Anbieter | Einstellungen | Beispiele |
+| --- | --- | --- |
+| **SMTP** | Server, Port, STARTTLS / SSL/TLS, Benutzer, Passwort | jeder Mail-Anbieter, eigener Mailserver |
+| **JMAP** | Session-URL, API-Token oder Benutzer + Passwort | Fastmail (`https://api.fastmail.com/jmap/session`), Stalwart (`https://<host>/.well-known/jmap`) |
+| **Webhook** | URL, Format (JSON, ntfy, Discord, Slack/Mattermost), optional Bearer-Token | ntfy, Gotify, n8n, Home Assistant |
+
+Mit **„Test senden“** prüfst du die Einstellungen sofort; Fehler werden im Klartext angezeigt (z. B. „JMAP session: HTTP 401“).
+
+Passwörter und Tokens werden mit AES-256-GCM verschlüsselt gespeichert und nie an den Browser zurückgegeben. Der Schlüssel stammt aus `SECRET_KEY` oder – bei Docker – aus der automatisch erzeugten Datei `secret.key` im Daten-Volume. **Auf Vercel muss `SECRET_KEY` gesetzt sein.** Die Zugangsdaten sind bewusst nicht Teil der herunterladbaren Backup-Dateien; das vollständige Volume-Backup enthält sie (inklusive Schlüssel).
+
 ## Umgebungsvariablen
 
 Siehe [`.env.example`](.env.example). Keine ist zwingend nötig.

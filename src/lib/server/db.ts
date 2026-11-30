@@ -94,6 +94,11 @@ const MIGRATIONS: string[] = [
   `CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT NOT NULL, expires_at INTEGER NOT NULL)`,
 ];
 
+const COLUMN_MIGRATIONS: string[] = [
+  // Notification status of contact messages: "" (not configured), "sent", or "failed: …"
+  `ALTER TABLE messages ADD COLUMN delivery TEXT NOT NULL DEFAULT ''`,
+];
+
 type G = typeof globalThis & { __hpDb?: Client; __hpDbReady?: Promise<void> };
 const g = globalThis as G;
 
@@ -115,6 +120,14 @@ async function migrate() {
   }
   await c.execute("PRAGMA foreign_keys = ON");
   await c.batch(MIGRATIONS, "write");
+  // Additive column migrations (SQLite has no "ADD COLUMN IF NOT EXISTS").
+  for (const sql of COLUMN_MIGRATIONS) {
+    try {
+      await c.execute(sql);
+    } catch (e) {
+      if (!/duplicate column/i.test(String(e))) throw e;
+    }
+  }
 }
 
 export async function db(): Promise<Client> {
